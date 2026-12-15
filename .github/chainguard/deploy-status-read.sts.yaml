@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/octo-sts/app/refs/heads/main/pkg/octosts/octosts.OrgTrustPolicy.json
+
+# Lets infrastructure's deploy-status.yaml, on main, read the InteractionLabs
+# repos go/deploys ("Where is my commit?") follows, with one token for all of
+# them: it mirrors their default branches, lists their build and CI runs, maps
+# PR commits to their merge commits, reads feature_flags' flag files and push
+# jobs, and counts the PRs opened and merged in each for the Statistics page.
+# Nothing here writes.
+#
+# Only that workflow file at main, in the infrastructure repository (by ID),
+# can mint this, whether its subject uses the repo name or the immutable-ID
+# form. There's no repositories list, so a token minted here can read the
+# code, runs and pull requests of every repository the Octo STS app can see,
+# this one included, not just the ones the page shows.
+issuer: https://token.actions.githubusercontent.com
+subject_pattern: '^repo:InteractionLabs(@171221700)?/infrastructure(@1112395936)?:ref:refs/heads/main$'
+
+claim_pattern:
+  repository_id: '^1112395936$'
+  repository_owner_id: '^171221700$'
+  job_workflow_ref: '^InteractionLabs/infrastructure/\.github/workflows/deploy-status\.yaml@refs/heads/main$'
+
+permissions:
+  actions: read
+  contents: read
+  pull_requests: read
